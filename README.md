@@ -7,7 +7,7 @@ weights, generated memories, logs, and machine-specific configuration are not
 part of this package.
 
 For the **full NVIDIA FLARE Collab implementation** of the PDDL, FEVER, and ALFWorld
-experiments, see [setup, benchmark commands, and validation](research/memco/README.md).
+experiments, see [setup, benchmark commands, and validation](NVFlare/README.md).
 It is a separate execution path; the original reproduction commands below are unchanged.
 
 MemCo enables agents to reuse experience across environments without copying

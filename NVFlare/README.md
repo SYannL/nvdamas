@@ -4,7 +4,7 @@ This directory contains the **full MemCo integration with NVIDIA FLARE's high-le
 Collab API**, imported from [the validated NVFlare checkout at `bbb4b82ac`](https://github.com/SYannL/NVFlare/tree/bbb4b82acf84808083e849a652338e4c23b25d79/research/memco).
 The job, worker, runtime, memory backends, benchmark configurations, tests, and
 historical validation records are preserved. For the original non-NVFlare
-experiments and paper reproduction instructions, see the [repository README](../../README.md).
+experiments and paper reproduction instructions, see the [repository README](../README.md).
 
 **Paper:** [MemCo: Memory-Centric Collaboration for Generalizing LLM Agents to Unseen
 Environments](https://arxiv.org/abs/2610.07376)
@@ -104,7 +104,7 @@ workspace access, client identity, parallel calls, and error propagation.
 ## Repository Layout
 
 ```text
-research/memco/
+NVFlare/
 |-- README.md                  # Method, setup, and reproduction instructions
 |-- LICENSE.pddlgym            # License for the bundled PDDLGym subset
 |-- requirements.txt           # Runtime dependencies
@@ -151,7 +151,7 @@ export NVFLARE_SRC="$CONDA_PREFIX/src/NVFlare"
 git clone https://github.com/NVIDIA/NVFlare.git "$NVFLARE_SRC"
 git -C "$NVFLARE_SRC" checkout --detach e17c1edf608744a27e57bb073fc911f2a24e283c
 python -m pip install -e "$NVFLARE_SRC"
-python -m pip install -r research/memco/requirements.txt
+python -m pip install -r NVFlare/requirements.txt
 python -m nltk.downloader punkt punkt_tab
 ```
 
@@ -230,7 +230,7 @@ set. Evaluation requires Wikipedia access or a stable `FEVER_WIKI_CACHE` file.
 Validate the files against `configs/datasets.json` before running an experiment:
 
 ```bash
-python research/memco/scripts/validate_datasets.py \
+python NVFlare/scripts/validate_datasets.py \
   --data-root /path/to/data-root \
   --family all
 ```
@@ -253,8 +253,8 @@ already in this checkout under `data/`, use `--data-root "$PWD"`.
 ### PDDL
 
 ```bash
-PYTHONPATH=. python research/memco/job.py \
-  --config research/memco/configs/pddl.json \
+PYTHONPATH=. python NVFlare/job.py \
+  --config NVFlare/configs/pddl.json \
   --data-root /path/to/data-root \
   --workspace /tmp/nvflare/collab_simulation
 ```
@@ -262,8 +262,8 @@ PYTHONPATH=. python research/memco/job.py \
 ### FEVER
 
 ```bash
-PYTHONPATH=. python research/memco/job.py \
-  --config research/memco/configs/fever.json \
+PYTHONPATH=. python NVFlare/job.py \
+  --config NVFlare/configs/fever.json \
   --data-root /path/to/data-root \
   --workspace /tmp/nvflare/collab_simulation
 ```
@@ -271,8 +271,8 @@ PYTHONPATH=. python research/memco/job.py \
 ### ALFWorld
 
 ```bash
-PYTHONPATH=. python research/memco/job.py \
-  --config research/memco/configs/alfworld.json \
+PYTHONPATH=. python NVFlare/job.py \
+  --config NVFlare/configs/alfworld.json \
   --data-root /path/to/data-root \
   --alfworld-game-root /path/to/data-root/data/alfworld/alfworld_official_042/json_2.1.1 \
   --workspace /tmp/nvflare/collab_simulation
@@ -320,18 +320,17 @@ Run from the nvdamas repository root. For the optional style checks, install
 Black, isort, and flake8 and use the configuration in the NVFlare checkout above:
 
 ```bash
-PYTHONPATH=.:research/memco/src python -m unittest discover -s research/memco/tests -v
-python -m black --config "$NVFLARE_SRC/pyproject.toml" --check research/memco
-python -m isort --settings-path "$NVFLARE_SRC/pyproject.toml" --check-only research/memco
-python -m flake8 --config "$NVFLARE_SRC/setup.cfg" research/memco
-python "$NVFLARE_SRC/ci/check_license_header.py" research/memco
+PYTHONPATH=.:NVFlare/src python -m unittest discover -s NVFlare/tests -v
+python -m black --config "$NVFLARE_SRC/pyproject.toml" --check NVFlare
+python -m isort --settings-path "$NVFLARE_SRC/pyproject.toml" --check-only NVFlare
+python -m flake8 --config "$NVFLARE_SRC/setup.cfg" NVFlare
+python "$NVFLARE_SRC/ci/check_license_header.py" NVFlare
 ```
 
 The unit tests run without a model endpoint, including export/path regressions,
 Workspace compatibility, success metrics, Wilson promotion, aggregation, and replay.
 
-Run style checks explicitly on `research/memco`; NVFlare's default style-check
-targets do not include `research/`.
+Run style checks explicitly on the local `NVFlare/` directory.
 
 ### Representative NVFlare Run (before migration)
 
@@ -342,8 +341,8 @@ prepare the PDDL partitions, and run:
 ```bash
 PYTHONHASHSEED=41 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 PYTHONPATH=. \
-python research/memco/job.py \
-  --config research/memco/configs/pddl-smoke.json \
+python NVFlare/job.py \
+  --config NVFlare/configs/pddl-smoke.json \
   --data-root /path/to/data-root \
   --workspace /tmp/memco-validation-post-sync
 ```
@@ -397,7 +396,7 @@ Record deterministic model responses:
 ```bash
 MEMCO_LLM_REPLAY_MODE=record \
 MEMCO_LLM_REPLAY_PATH=/tmp/memco-responses.jsonl \
-python research/memco/scripts/run_domain.py ...
+python NVFlare/scripts/run_domain.py ...
 ```
 
 Replay the same requests without API credentials or network access:
@@ -405,7 +404,7 @@ Replay the same requests without API credentials or network access:
 ```bash
 MEMCO_LLM_REPLAY_MODE=replay \
 MEMCO_LLM_REPLAY_PATH=/tmp/memco-responses.jsonl \
-python research/memco/scripts/run_domain.py ...
+python NVFlare/scripts/run_domain.py ...
 ```
 
 Every tape entry hashes the complete prepared request, and replay fails if prompts,
