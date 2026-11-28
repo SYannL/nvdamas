@@ -6,6 +6,10 @@ points used in the submitted paper. Git history, author metadata, model
 weights, generated memories, logs, and machine-specific configuration are not
 part of this package.
 
+For the **full NVIDIA FLARE Collab implementation** of the PDDL, FEVER, and ALFWorld
+experiments, see [setup, benchmark commands, and validation](research/memco/README.md).
+It is a separate execution path; the original reproduction commands below are unchanged.
+
 MemCo enables agents to reuse experience across environments without copying
 environment-specific details into a shared memory. It maintains a local graph
 for grounded interaction experience and a global graph for transferable
