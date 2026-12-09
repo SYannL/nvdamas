@@ -1,14 +1,20 @@
 # MemCo: Memory-Centric Collaboration for Generalizing LLM Agents to Unseen Environments
 
-This anonymous repository is the reviewer artifact for MemCo. It contains the
-implementation, deterministic benchmark partitions, and reproduction entry
-points used in the submitted paper. Git history, author metadata, model
-weights, generated memories, logs, and machine-specific configuration are not
-part of this package.
+[![MemCo in NVIDIA FLARE Research](https://img.shields.io/badge/NVIDIA_FLARE-Research-4C7000?logo=github&logoColor=white)](https://github.com/NVIDIA/NVFlare/tree/main/research/memco)
+[![Paper: arXiv 2610.07376](https://img.shields.io/badge/arXiv-2610.07376-B31B1B)](https://arxiv.org/abs/2610.07376)
 
-For the **full NVIDIA FLARE Collab implementation** of the PDDL, FEVER, and ALFWorld
-experiments, see [setup, benchmark commands, and validation](NVFlare/README.md).
-It is a separate execution path; the original reproduction commands below are unchanged.
+Developed in collaboration with NVIDIA, MemCo lets an agent learn from another agent’s experience while keeping details specific to its own environment in local memory.
+
+> **MemCo in NVIDIA FLARE.** The [MemCo project page in NVIDIA FLARE](https://github.com/NVIDIA/NVFlare/tree/main/research/memco) introduces the method through a runnable two-client example and links back here for the full implementation, benchmarks, and paper reproduction instructions.
+> [Trace a shared hint from one agent’s training to another agent’s decision](https://github.com/NVIDIA/NVFlare/tree/main/research/memco#illustrative-case-four-balls-in-room-b).
+
+**Reproduce the paper experiments here.** For the full Collab implementation of the PDDL, FEVER, and ALFWorld experiments, see [setup, benchmark commands, and validation](NVFlare/README.md). To run the multidomain evaluation directly, start with:
+
+```bash
+python scripts/eval_collab_multidomain_global.py
+```
+
+This repository includes the implementation and deterministic benchmark partitions. Model weights, generated memories, logs, and machine-specific configuration are not bundled.
 
 MemCo enables agents to reuse experience across environments without copying
 environment-specific details into a shared memory. It maintains a local graph
